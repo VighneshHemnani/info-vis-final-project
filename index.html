@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<title>To Dip or Not to Dip? · Monthly investing</title>
+		<link rel="stylesheet" href="dashboard.css">
+		<script defer src="vendor/d3.v7.9.0.min.js"></script>
+		<script defer src="data/results.js"></script>
+		<script defer src="dashboard.js"></script>
+	</head>
+	<body>
+		<main>
+			<header>
+				<div>
+					<h1>To Dip or Not to Dip?</h1>
+					<p>With <strong>$1,000 a month</strong>, should you invest right away, wait for a dip, or do a little of both?</p>
+				</div>
+				<button id="about"><span aria-hidden="true">ⓘ</span> How it works</button>
+			</header>
+			<div class="toolbar">
+				<fieldset>
+					<legend>Time horizon</legend>
+					<div class="options" id="years"></div>
+				</fieldset>
+				<fieldset>
+					<legend>Dip sensitivity</legend>
+					<div class="options" id="rules"></div>
+				</fieldset>
+				<div id="signal"></div>
+				<button id="reset"><span aria-hidden="true">↺</span> Reset</button>
+			</div>
+			<div class="grid">
+				<section class="primary">
+					<h2>When did waiting pay off?</h2>
+					<p>Each dot shows how much more or less <b>Dip Only</b> ended with than <b>Regular DCA</b>.</p>
+					<div id="metrics" aria-live="polite"></div>
+					<div id="gap" class="plot"></div>
+					<p id="range"></p>
+					<div class="inspect">
+						<div class="picker">
+							<label for="month">Starting month</label>
+							<select id="month"></select>
+							<div class="examples">
+								<button data-key="2014-09">Sep 2014</button>
+								<button data-key="2012-08">Aug 2012</button>
+							</div>
+						</div>
+						<div id="details"></div>
+						<div class="sr" id="notice" role="status"></div>
+					</div>
+				</section>
+				<div class="side">
+					<section>
+						<h2>How did the accounts grow?</h2>
+						<p>Average account balance, including the reserve</p>
+						<div id="lines" class="plot"></div>
+						<p id="growth"></p>
+					</section>
+					<section>
+						<h2>Where did balances finish?</h2>
+						<p id="spread-caption"></p>
+						<div id="spread" class="plot"></div>
+						<div class="key">
+							<span><i class="interval"></i>Middle 50%</span>
+							<span><i class="diamond"></i>Median</span>
+							<span><i class="ref"></i>Contributions</span>
+						</div>
+					</section>
+				</div>
+			</div>
+			<footer>
+				<p>Source · Yahoo Finance &nbsp; SPY, VIX and BIL · 2008–2025</p>
+				<p>Historical periods overlap. Counts describe this sample and cannot predict future odds.</p>
+			</footer>
+		</main>
+		<dialog aria-labelledby="method-title">
+			<button id="close" aria-label="Close explanation">×</button>
+			<h2 id="method-title">How it works</h2>
+			<p>Each account gets $1,000 at the first trading close of each month. SPY tracks the S&P 500. Money set aside earns the return of BIL, a short-term Treasury fund.</p>
+			<h3>Three ways to use the same savings</h3>
+			<p><b>Regular DCA</b> buys $1,000 of SPY each month. DCA means dollar-cost averaging.</p>
+			<p><b>DCA + Dip</b> invests $800 and sets $200 aside. <b>Dip Only</b> sets aside all $1,000. Both invest their entire reserve when a dip signal fires, then start saving again.</p>
+			<p>The split account follows 80% of Regular DCA and 20% of Dip Only. Its advantage or shortfall is always one fifth of the gap in the main chart.</p>
+			<h3>What counts as a dip?</h3>
+			<p>Either a high VIX (expected volatility) or a drop from SPY’s highest closing price in the last 252 trading days can trigger a purchase. A signal does not identify a market bottom.</p>
+			<table>
+				<thead>
+					<tr>
+						<th>Sensitivity</th>
+						<th>VIX at least</th>
+						<th>Or drop of at least</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						<td>Mild</td>
+						<td>25</td>
+						<td>5%</td>
+					</tr>
+					<tr>
+						<td>Moderate</td>
+						<td>30</td>
+						<td>10%</td>
+					</tr>
+					<tr>
+						<td>Severe</td>
+						<td>35</td>
+						<td>15%</td>
+					</tr>
+				</tbody>
+			</table>
+			<p>Buy at the next trading close, after any new deposit. A signal already active at the start counts. Both conditions must clear before the next signal. Cash saved during a continuous signal waits for the next one.</p>
+			<h3>How to read the results</h3>
+			<p>Each dot starts in a different month from January 2009 onward. We use every complete period ending by December 2025. Longer horizons include fewer and earlier starts. Balance includes unused reserves. Gain subtracts total deposits. No extra deposit occurs at the final close.</p>
+			<p>We use unadjusted closes for SPY declines and adjusted prices for returns, with fractional shares, reinvested distributions and no taxes or trading fees. Results are illustrative historical simulations.</p>
+			<p>The initial proposal tested a single windfall. Monthly savings let the decision repeat even after a reserve is spent. The SPY decline rule also captures dips when VIX stays low.</p>
+			<a href="data/aligned_daily.csv" download>Download daily source data</a>
+		</dialog>
+		<noscript>Enable JavaScript to explore the simulations.</noscript>
+	</body>
+</html>

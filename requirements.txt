@@ -1,0 +1,2 @@
+# Python 3.9+ standard library only.
+# Browser dependency D3.js 7.9.0 is supplied locally in vendor/.
